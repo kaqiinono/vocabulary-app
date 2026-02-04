@@ -1,0 +1,33 @@
+services:
+  # Backend API Service
+  - type: web
+    name: vocabulary-api
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: 26257
+      - key: DB_NAME
+        value: vocabulary_app
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MAX_FILE_SIZE
+        value: 10485760
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: OPENAI_API_KEY
+        sync: false
+    healthCheckPath: /api/health
