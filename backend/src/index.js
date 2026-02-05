@@ -47,9 +47,10 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`
+// Start server (only in development)
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`
 ╔════════════════════════════════════════════════════╗
 ║                                                    ║
 ║   🎓 Vocabulary Learning App - Backend API        ║
@@ -64,7 +65,9 @@ app.listen(PORT, () => {
 ║   - POST /api/quiz/generate                        ║
 ║                                                    ║
 ╚════════════════════════════════════════════════════╝
-  `);
-});
+    `);
+  });
+}
 
+// Export for Vercel
 module.exports = app;
